@@ -20,14 +20,10 @@ Le QR code des chevalets de carte pointe vers `https://lenapo.fr/menu/`. Celui d
 
 Polices des cartes : Cinzel et Cormorant Garamond (licence SIL OFL 1.1).
 
-## Activer le paiement partagé (Stripe Payment Links)
-
-Le site est prêt : il calcule la part de chacun et prépare le message pour le groupe. Il ne manque que les liens de paiement.
+## Activer le paiement des bons cadeaux (Stripe Payment Links)
 
 1. Créer un compte Stripe au nom du restaurant (stripe.com), et le faire valider.
-2. Dans Stripe, menu « Payment Links », créer trois liens pour le produit « Session Amuzetoi, 1 heure, 1 personne » : 12 €, 14 € et 16 €. Cocher « Permettre aux clients d'ajuster la quantité » (elle sert aux heures supplémentaires).
-3. Coller les trois liens dans `assets/paiement.js` et publier.
+2. Dans Stripe, menu « Payment Links », créer un lien « Bon cadeau NAPO » où le client saisit lui-même le montant.
+3. Coller ce lien dans `paiement.js` (champ `bonCadeau`) et publier.
 
-Seuls les liens qui commencent par `https://buy.stripe.com/` sont acceptés. Tant qu'un lien est vide, le bouton « Payer ma part » reste grisé et le site annonce que le lien arrive avec la confirmation.
-
-Les planches, verres et menus ne passent pas par ces liens : ils se règlent sur place. L'annulation (gratuite jusqu'à 72 h avant) se rembourse depuis le tableau de bord Stripe.
+Seuls les liens qui commencent par `https://buy.stripe.com/` sont acceptés. Tant que le lien est vide, le site annonce que le lien de paiement arrive avec la confirmation.

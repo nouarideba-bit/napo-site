@@ -57,14 +57,6 @@ tailwind.config = { theme: { extend: {
 
   /* Plan en niveaux de gris, couleur au survol */
 
-  /* Le mot-logo AMUZETOI */
-  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
-  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
-  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
-  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"NAPO","url":"https://lenapo.fr/","email":"contact@lenapo.fr","telephone":"+33180871315","servesCuisine":"Cuisine corse contemporaine","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"02:00"}],"image":"https://lenapo.fr/hero.webp","menu":"https://lenapo.fr/#carte","address":{"@type":"PostalAddress","streetAddress":"4-6 rue Pierre Demours","postalCode":"75017","addressLocality":"Paris","addressCountry":"FR"},"potentialAction":{"@type":"ReserveAction","target":"https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=es"}}
@@ -83,7 +75,6 @@ tailwind.config = { theme: { extend: {
       <a class="lien" href="#esprit">El Espíritu</a>
       <a class="lien" href="#chef">El Chef</a>
       <a class="lien" href="#evenements">Eventos</a>
-      <a class="lien" href="#amuzetoi">AMUZETOI</a>
       <a class="lien" href="#offres">Ofertas</a>
       <a class="lien" href="#infos">Info y Horarios</a>
     </nav>
@@ -99,7 +90,6 @@ tailwind.config = { theme: { extend: {
     <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#esprit">El Espíritu</a>
     <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#chef">El Chef</a>
     <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#evenements">Eventos</a>
-    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#amuzetoi">AMUZETOI</a>
     <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#offres">Ofertas</a>
     <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#infos">Info y Horarios</a>
     <a href="https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=es" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center mt-5 w-full bg-bordeaux text-white">Reservar mesa</a>
@@ -155,15 +145,10 @@ tailwind.config = { theme: { extend: {
         <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">El ambiente</p>
         <h3 class="mt-1 font-serif text-3xl font-semibold leading-tight">Marcos dorados, luces tenues, <em class="font-medium text-sable">sobremesas que duran.</em></h3>
       </a>
-      <a href="https://www.google.com/maps/search/?api=1&query=NAPO%20restaurant%20corse%204%20rue%20Pierre%20Demours%2075017%20Paris" target="_blank" rel="noopener" class="apparait group flex flex-col justify-between border border-sable/30 bg-nuit p-6 transition hover:border-sable">
+      <a href="https://www.google.com/maps/search/?api=1&query=NAPO%20restaurant%20corse%204%20rue%20Pierre%20Demours%2075017%20Paris" target="_blank" rel="noopener" class="apparait group flex flex-col justify-between border border-sable/30 bg-nuit p-6 sm:col-span-2 transition hover:border-sable">
         <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Sus opiniones</p>
         <p class="font-serif text-2xl font-semibold leading-tight">Nuestros comensales lo cuentan mejor.</p>
         <span class="lien self-start text-[.72rem] font-bold uppercase tracking-[.16em]">Leer opiniones en Google →</span>
-      </a>
-      <a href="#amuzetoi" class="tuile apparait flex flex-col justify-end p-6">
-        <img src="salle-sacre.jpg" alt="Proyecto de decoración de Le Sacre: paredes rojas, corona de neón" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy"><span class="voile"></span>
-        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Después de cenar</p>
-        <h3 class="mt-1 font-serif text-2xl font-semibold leading-tight">Karaoke, blind test y quiz en sala privada</h3>
       </a>
       <div class="apparait flex flex-col justify-center bg-creme p-6 text-center text-nuit sm:col-span-2 lg:col-span-2">
         <p class="font-serif text-3xl italic leading-tight text-bordeaux sm:text-4xl">« Per l’onore è per a Corsica »</p>
@@ -285,7 +270,7 @@ tailwind.config = { theme: { extend: {
 
 <!-- Événements -->
 <section id="evenements" class="scroll-mt-20 px-4 py-20 sm:px-8 sm:py-28">
-  <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+  <div class="mx-auto grid max-w-4xl gap-6">
     <article class="apparait flex flex-col border border-sable/60 transition hover:border-bordeaux">
       <canvas data-anim="tablee" class="aspect-[16/7] w-full bg-ivoire" aria-hidden="true"></canvas>
       <div class="flex flex-1 flex-col p-8 sm:p-12">
@@ -295,106 +280,6 @@ tailwind.config = { theme: { extend: {
       <a href="evenement-es.html" class="btn inline-flex items-center justify-center mt-8 self-start bg-nuit text-white hover:bg-bordeaux">Cuéntenos su evento</a>
       </div>
     </article>
-    <article class="apparait flex flex-col bg-nuit text-white">
-      <canvas data-anim="salles" class="aspect-[16/7] w-full" aria-hidden="true"></canvas>
-      <div class="flex flex-1 flex-col p-8 sm:p-12">
-      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">Karaoke · Blind test · Quiz</p>
-      <div class="mt-3"><span class="amuz inline-flex text-[2.2rem] sm:text-5xl" role="img" aria-label="Amuzetoi"><span class="amuz-l" style="--r:-7deg;--y:2%;animation-delay:0ms;color:#e6c98a" aria-hidden="true">A</span><span class="amuz-l" style="--r:5deg;--y:-4%;animation-delay:90ms;color:#d6543c" aria-hidden="true">M</span><span class="amuz-l" style="--r:-4deg;--y:3%;animation-delay:180ms;color:#ffffff" aria-hidden="true">U</span><span class="amuz-l" style="--r:8deg;--y:-2%;animation-delay:270ms;color:#e6c98a" aria-hidden="true">Z</span><span class="amuz-l" style="--r:-5deg;--y:4%;animation-delay:360ms;color:#d6543c" aria-hidden="true">E</span><span class="amuz-l" style="--r:6deg;--y:-5%;animation-delay:450ms;color:#ffffff" aria-hidden="true">T</span><span class="amuz-l amuz-o" style="--r:0deg;--y:0%;animation-delay:540ms" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0d0d10" stroke="#e6c98a" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#a83c2d"/><circle cx="50" cy="50" r="4" fill="#fffaf0"/><path d="M50 6 A44 44 0 0 1 94 50" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg></span><span class="amuz-l amuz-i" style="--r:-8deg;--y:-1%;animation-delay:630ms" aria-hidden="true"><svg viewBox="0 0 40 100"><rect x="8" y="0" width="24" height="34" rx="12" fill="#e6c98a"/><path d="M11 11h18M11 17h18M11 23h18" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/><path d="M13 46h14l-1.5 54h-11z" fill="#e6c98a"/></svg></span></span></div>
-      <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Tome el micrófono.</h2>
-      <p class="mt-4 leading-relaxed text-white/85">Amuzetoi son nuestras salas privadas. Tres juegos en la misma sesión: pasen del karaoke al blind test y al quiz cuando quieran, la puntuación se acumula. Una sesión dura una hora y se prolonga a voluntad. De lunes a sábado, de 14 h a 1 h.</p>
-      <ul class="mt-5 flex-1 space-y-1 text-sm text-white/80">
-        <li><span class="font-serif text-lg font-semibold text-white">Le Boudoir de Joséphine</span> · de 2 a 6 personas</li>
-        <li><span class="font-serif text-lg font-semibold text-white">Le Bivouac</span> · de 2 a 10 personas</li>
-        <li><span class="font-serif text-lg font-semibold text-white">Le Sacre</span> · de 4 a 14 personas</li>
-      </ul>
-      <p class="mt-5 font-serif text-xl text-sable">Por persona y por hora: 12 € entre semana · 14 € el sábado · 16 € el viernes y el sábado por la noche</p>
-      <a href="karaoke-es.html" class="btn inline-flex items-center justify-center mt-8 self-start border border-white/70 text-white hover:bg-white hover:text-nuit">Reservar una sala</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- AMUZETOI : les salles -->
-<section id="amuzetoi" class="scroll-mt-20 px-4 pb-20 sm:px-8 sm:pb-28">
-  <div class="mx-auto max-w-7xl">
-    <div class="apparait max-w-3xl">
-      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Karaoke · Blind test · Quiz</p>
-      <div class="mt-4"><span class="amuz inline-flex text-[2.9rem] sm:text-8xl" role="img" aria-label="Amuzetoi"><span class="amuz-l" style="--r:-7deg;--y:2%;animation-delay:0ms;color:#650305" aria-hidden="true">A</span><span class="amuz-l" style="--r:5deg;--y:-4%;animation-delay:90ms;color:#a27a39" aria-hidden="true">M</span><span class="amuz-l" style="--r:-4deg;--y:3%;animation-delay:180ms;color:#a83c2d" aria-hidden="true">U</span><span class="amuz-l" style="--r:8deg;--y:-2%;animation-delay:270ms;color:#17203a" aria-hidden="true">Z</span><span class="amuz-l" style="--r:-5deg;--y:4%;animation-delay:360ms;color:#a27a39" aria-hidden="true">E</span><span class="amuz-l" style="--r:6deg;--y:-5%;animation-delay:450ms;color:#650305" aria-hidden="true">T</span><span class="amuz-l amuz-o" style="--r:0deg;--y:0%;animation-delay:540ms" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#17203a" stroke="#a27a39" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#a83c2d"/><circle cx="50" cy="50" r="4" fill="#fffaf0"/><path d="M50 6 A44 44 0 0 1 94 50" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg></span><span class="amuz-l amuz-i" style="--r:-8deg;--y:-1%;animation-delay:630ms" aria-hidden="true"><svg viewBox="0 0 40 100"><rect x="8" y="0" width="24" height="34" rx="12" fill="#a83c2d"/><path d="M11 11h18M11 17h18M11 23h18" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/><path d="M13 46h14l-1.5 54h-11z" fill="#a83c2d"/></svg></span></span></div>
-      <h2 class="mt-6 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Tres salas, <em class="font-medium text-terre">tres ambientes.</em></h2>
-      <p class="mt-5 leading-relaxed text-nuit/85">Cada sala es privada y cuenta un momento de la epopeya. En todas, los tres juegos están incluidos: pasen del karaoke al blind test y al quiz cuando quieran, la puntuación se acumula. Una sesión dura una hora y se prolonga a voluntad.</p>
-    </div>
-    <ul class="apparait mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4"><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">3 juegos incluidos</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Sonido profesional</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Pantallas HD</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Salas climatizadas</li></ul>
-    <ul class="apparait mt-3 grid gap-3 md:grid-cols-3"><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">÷</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Pago compartido</span><span class="block text-sm leading-relaxed text-nuit/75">Cada uno paga su parte: la web calcula el importe por persona y prepara el mensaje para enviar al grupo.</span></span></li><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">↺</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Cancelación gratuita</span><span class="block text-sm leading-relaxed text-nuit/75">Sin coste hasta 72 h antes de su llegada. La fecha límite aparece en su resumen.</span></span></li><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">+</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Prolongación en el local</span><span class="block text-sm leading-relaxed text-nuit/75">¿Con ganas de seguir? Añadan una hora en el local, según disponibilidad.</span></span></li></ul>
-    <div class="mt-8 grid gap-5 md:grid-cols-3">
-      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <div class="overflow-hidden"><img src="salle-boudoir-de-josephine.jpg" alt="Proyecto de decoración de Le Boudoir de Joséphine: terciopelo rojo, marcos luminosos y banquetas" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
-        <div class="flex flex-1 flex-col p-7">
-          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La más íntima</p>
-          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Boudoir de Joséphine</h3>
-          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">de 2 a 6 personas</p>
-          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Terciopelo rojo, marcos luminosos y luz tenue: el salón de la Emperatriz. La sala de los grupos pequeños y los dúos atrevidos.</p>
-        </div>
-      </article>
-      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <div class="overflow-hidden"><img src="salle-bivouac.jpg" alt="Proyecto de decoración de Le Bivouac: paredes rojas, neón y taburetes" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
-        <div class="flex flex-1 flex-col p-7">
-          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La más cálida</p>
-          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Bivouac</h3>
-          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">de 2 a 10 personas</p>
-          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Rojo brasa y madera oscura, el calor de la víspera de una batalla. Ideal para un grupo de amigos o un afterwork.</p>
-        </div>
-      </article>
-      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <div class="overflow-hidden"><img src="salle-sacre.jpg" alt="Proyecto de decoración de Le Sacre: paredes rojas, corona de neón y banquetas" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
-        <div class="flex flex-1 flex-col p-7">
-          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La más grande</p>
-          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Sacre</h3>
-          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">de 4 a 14 personas</p>
-          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Rojo imperial y oro: la gran sala, donde uno se corona a sí mismo con el micrófono. Para cumpleaños y grandes grupos.</p>
-        </div>
-      </article>
-    </div>
-    <div class="apparait mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-      <a href="karaoke-es.html" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre">Reservar una sala</a>
-      <p class="text-sm text-nuit/70">Desde 12 € por persona y por hora · de lunes a sábado, de 14 h a 1 h<br>Imágenes del proyecto de decoración: las salas están en plena transformación.</p>
-    </div>
-    <div class="apparait mt-14 max-w-3xl">
-      <h3 class="font-serif text-3xl font-semibold text-bordeaux">Las preguntas que nos hacen</h3>
-      <div class="mt-4 border-t border-sable/60">
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Cuánto dura una sesión?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">Una hora. Pueden reservar varias horas seguidas o prolongar en el local según disponibilidad.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Hay que elegir entre karaoke, blind test y quiz?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">No. Los tres juegos están incluidos en cada sala: pasan de uno a otro cuando quieran y la puntuación se acumula.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Cuántos caben en una sala?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">De 2 a 6 personas en Le Boudoir de Joséphine, de 2 a 10 en Le Bivouac, de 4 a 14 en Le Sacre.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Se pueden reservar varias salas?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">Sí, hasta 30 personas juntando las tres salas. Para un torneo entre salas, indíquenlo en su solicitud.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Puede pagar cada uno su parte?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">Sí. Al final de su solicitud, la web calcula la parte de cada uno y prepara un mensaje para compartir con su grupo. El enlace de pago se le envía con la confirmación.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Y si tenemos que cancelar?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">La cancelación es gratuita hasta 72 h antes de su llegada. Escríbanos a event@lenapo.fr o llame al +33 1 80 87 13 15.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Se puede cenar allí?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">Sí: NAPO es ante todo un restaurante corso. Cenen antes o después de su sesión, o pidan tablas para compartir.</p>
-      </details>
-      <details class="group border-b border-sable/60 py-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">¿Cuándo abren las salas?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="mt-3 leading-relaxed text-nuit/80">De lunes a sábado, de 14 h a 1 h de la madrugada.</p>
-      </details>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -405,77 +290,29 @@ tailwind.config = { theme: { extend: {
       <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Las ofertas</p>
       <h2 class="mt-3 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Buenas razones <em class="font-medium text-terre">para volver.</em></h2>
     </div>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">AMUZETOI · Tarifas</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">12 € entre semana, 14 € el sábado</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Por persona y por hora, en sala AMUZETOI: karaoke, blind test y quiz en la misma sesión. De lunes a sábado, de 14 h a 1 h.</p>
-        <a href="karaoke-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Reservar una sala →</a>
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Horas valle</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">12 € de lunes a miércoles y antes de las 19 h</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Por persona y por hora: el mejor precio de la semana, a principios de semana y al comienzo de la noche.</p>
-        
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Horas punta</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">16 € el viernes y el sábado por la noche</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Por persona y por hora, a partir de las 19 h, en las dos noches más solicitadas de la semana.</p>
-        
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fórmula</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Sesión + una copa: desde 18 €</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Por persona entre semana: una hora en sala AMUZETOI (12 €) y una copa de vino corso, blanco, rosado o tinto (6 €).</p>
-        
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fórmula</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Sesión + tabla corsa: desde 20 €</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Por persona entre semana, para cuatro: una hora en sala (12 €) y una tabla Les Grognards para compartir, prisuttu, lonzu y coppa de Córcega (31 €).</p>
-        
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fórmula</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Cena corsa + sesión: desde 76 €</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">El verdadero plus de NAPO: el menú degustación Campagne d’Italie de 6 pasos (64 €) y luego una hora en sala AMUZETOI (12 €). Por persona entre semana.</p>
-        
-      </article>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
         <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Empresas</p>
         <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Afterworks y seminarios</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Para sus equipos: salas Amuzetoi, tablas para compartir y cena, con presupuesto por persona sin IVA.</p>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Para sus equipos: tablas para compartir y cena corsa, con presupuesto por persona sin IVA.</p>
         <a href="evenement-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Pedir presupuesto →</a>
       </article>
       <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
         <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Cumpleaños</p>
         <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Un detalle para la persona homenajeada</h3>
         <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Para toda reserva de grupo, la casa invita a un postre o una copa a la persona homenajeada. Díganoslo al reservar.</p>
-        <a href="karaoke-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Celebrar un cumpleaños →</a>
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Citas</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Quiz los martes, blind test los jueves</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Dos citas cada semana: el quiz del martes y el blind test ochentero del jueves. Vengan a defender su título.</p>
-        
-      </article>
-      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
-        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fidelidad</p>
-        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">La quinta sesión gratis</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Pidan su tarjeta de fidelidad: se sella en cada visita. Tras cuatro sesiones, la quinta invita la casa.</p>
-        
+        <a href="evenement-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Celebrar un cumpleaños →</a>
       </article>
       <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
         <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Bonos regalo</p>
         <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Regale una velada en NAPO</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Un bono regalo para una sesión Amuzetoi o una cena corsa, para regalar todo el año.</p>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Un bono regalo para una cena corsa, para regalar todo el año.</p>
         <a href="bon-cadeau-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Regalar un bono →</a>
       </article>
       <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
         <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Las veladas</p>
         <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Reciba la agenda de la casa</h3>
-        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Cenas, sesiones de DJ, quiz y citas especiales: inscríbase para enterarse el primero.</p>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Cenas, sesiones de DJ y citas especiales: inscríbase para enterarse el primero.</p>
         <a href="agenda-es.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Inscribirme →</a>
       </article>
     </div>
@@ -494,7 +331,7 @@ tailwind.config = { theme: { extend: {
         <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Teléfono</dt><dd class="mt-1 text-lg"><a class="lien" href="tel:+33180871315">01 80 87 13 15</a></dd></div>
         <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Correo electrónico</dt><dd class="mt-1 text-lg"><a class="lien" href="mailto:contact@lenapo.fr">contact@lenapo.fr</a></dd></div>
         <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Instagram</dt><dd class="mt-1 text-lg"><a class="lien" href="https://www.instagram.com/napo_restocorse/" target="_blank" rel="noopener">@napo_restocorse</a></dd></div>
-        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Horario</dt><dd class="mt-1 text-lg">De lunes a viernes, de 8 h a 2 h<br>Sábados, de 17 h a 2 h<br><span class="text-sm text-nuit/70">Cerrado los domingos · salas Amuzetoi de lunes a sábado, de 14 h a 1 h</span></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Horario</dt><dd class="mt-1 text-lg">De lunes a viernes, de 8 h a 2 h<br>Sábados, de 17 h a 2 h<br><span class="text-sm text-nuit/70">Cerrado los domingos</span></dd></div>
       </dl>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a href="https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=es" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre">Reservar mesa</a>
@@ -515,7 +352,7 @@ tailwind.config = { theme: { extend: {
   <div class="mx-auto mb-12 grid max-w-7xl gap-6 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_1fr] md:items-end">
     <div>
       <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">La carta privada</p>
-      <p class="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">Cenas, sesiones de DJ, quiz y veladas especiales: <em class="font-medium text-sable">entérese el primero.</em></p>
+      <p class="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">Cenas, sesiones de DJ y veladas especiales: <em class="font-medium text-sable">entérese el primero.</em></p>
     </div>
     <a href="agenda-es.html" class="btn inline-flex items-center justify-center self-end border border-sable/70 text-white hover:bg-sable hover:text-nuit md:justify-self-end">Suscribirme a la agenda</a>
   </div>

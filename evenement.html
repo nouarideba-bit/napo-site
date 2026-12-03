@@ -33,14 +33,6 @@ tailwind.config = { theme: { extend: {
   .apparait.vu { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 
-  /* Le mot-logo AMUZETOI */
-  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
-  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
-  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
-  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
 </style>
 <link rel="alternate" hreflang="fr" href="https://lenapo.fr/evenement.html"><link rel="alternate" hreflang="en" href="https://lenapo.fr/evenement-en.html"><link rel="alternate" hreflang="it" href="https://lenapo.fr/evenement-it.html"><link rel="alternate" hreflang="es" href="https://lenapo.fr/evenement-es.html"><link rel="alternate" hreflang="co" href="https://lenapo.fr/evenement-co.html"><link rel="alternate" hreflang="x-default" href="https://lenapo.fr/evenement.html"><style>.napo-langues{display:flex;align-items:center;gap:.45rem}.napo-langues a{display:block;line-height:0;opacity:.55;transition:opacity .2s,transform .2s;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.napo-langues a:hover{opacity:1;transform:translateY(-1px)}.napo-langues a[aria-current]{opacity:1;box-shadow:0 0 0 2px #cab990}.napo-langues svg,.napo-langues img{display:block}@media (max-width:420px){.napo-langues{gap:.3rem}.napo-langues svg,.napo-langues img{width:18px;height:12px}}</style>
 </head>
@@ -95,7 +87,6 @@ tailwind.config = { theme: { extend: {
     { id: 'envies', type: 'multi', resume: 'Envies', surtitre: 'Les à-côtés', question: 'Qu’est-ce qui vous ferait plaisir ?', choix: [
       { nom: 'Menu dégustation', detail: 'Campagne d’Italie, Empire ou Wagram' },
       { nom: 'À partager', detail: 'U Spuntinu : charcuteries et fromages corses' },
-      { nom: 'AMUZETOI', detail: 'Karaoké, blind-test et quiz en salle privative' },
       { nom: 'Espace privatisé', detail: 'Un lieu rien qu’à vous' } ] },
     { id: 'contact', type: 'contact', resume: 'Contact', surtitre: 'Dernière étape', question: 'Comment vous joindre ?' } ] };</script>
 <script src="demande.js"></script>
