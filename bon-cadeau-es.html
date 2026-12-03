@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regalar un bono | NAPO</title>
-<meta name="description" content="Regale una velada en NAPO, restaurante corso en París 17: bono regalo para una sesión Amuzetoi (karaoke, blind test, quiz) o una cena corsa, válido 3 meses.">
+<meta name="description" content="Regale una velada en NAPO, restaurante corso en París 17: bono regalo para una cena corsa, válido 3 meses.">
 <link rel="canonical" href="https://lenapo.fr/bon-cadeau-es.html">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="NAPO | Restaurante corso en París 17">
@@ -33,14 +33,6 @@ tailwind.config = { theme: { extend: {
   .apparait.vu { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 
-  /* Le mot-logo AMUZETOI */
-  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
-  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
-  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
-  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
 </style>
 <link rel="alternate" hreflang="fr" href="https://lenapo.fr/bon-cadeau.html"><link rel="alternate" hreflang="en" href="https://lenapo.fr/bon-cadeau-en.html"><link rel="alternate" hreflang="it" href="https://lenapo.fr/bon-cadeau-it.html"><link rel="alternate" hreflang="es" href="https://lenapo.fr/bon-cadeau-es.html"><link rel="alternate" hreflang="co" href="https://lenapo.fr/bon-cadeau-co.html"><link rel="alternate" hreflang="x-default" href="https://lenapo.fr/bon-cadeau.html"><style>.napo-langues{display:flex;align-items:center;gap:.45rem}.napo-langues a{display:block;line-height:0;opacity:.55;transition:opacity .2s,transform .2s;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.napo-langues a:hover{opacity:1;transform:translateY(-1px)}.napo-langues a[aria-current]{opacity:1;box-shadow:0 0 0 2px #cab990}.napo-langues svg,.napo-langues img{display:block}@media (max-width:420px){.napo-langues{gap:.3rem}.napo-langues svg,.napo-langues img{width:18px;height:12px}}</style><script>window.NAPO_LOCALE = "es-ES";</script><script src="i18n-es.js"></script><script src="i18n.js"></script>
 </head>
@@ -87,15 +79,13 @@ tailwind.config = { theme: { extend: {
   apres: [['Sous 24 h', 'Le NAPO confirme votre commande et vous envoie le lien de paiement.'], ['Dès le règlement', 'Le bon est envoyé par e-mail, ou prêt à retirer au restaurant.'], ['Pendant 3 mois', 'La personne gâtée réserve quand elle veut, au 01 80 87 13 15 ou sur le site.']],
   etapes: [
     { id: 'quoi', type: 'cartes', resume: 'Cadeau', surtitre: 'Faites plaisir', question: 'Que voulez-vous offrir ?', choix: [
-      { nom: 'Une session Amuzetoi', signe: '♪', detail: 'Karaoké, blind-test et quiz en salle privative' },
       { nom: 'Un dîner corse', signe: '❦', detail: 'À la carte ou en menu dégustation' },
-      { nom: 'Une soirée complète', signe: '♛', detail: 'Le dîner, puis le micro' },
-      { nom: 'Un montant à dépenser', signe: '✦', detail: 'Au restaurant comme dans les salles' } ] },
+      { nom: 'Un montant à dépenser', signe: '✦', detail: 'Au restaurant, sur réservation' } ] },
     { id: 'montant', type: 'cartes', resume: 'Montant', surtitre: 'Exemples aux prix de la carte', question: 'Quel montant ?', choix: [
-      { nom: '30 €', signe: 'I', montant: 30, detail: '1 h d’Amuzetoi à deux en semaine et un verre de vin corse chacun' },
-      { nom: '50 €', signe: 'II', montant: 50, detail: '2 h d’Amuzetoi à deux en semaine' },
-      { nom: '80 €', signe: 'III', montant: 80, detail: 'Le menu Campagne d’Italie et 1 h d’Amuzetoi' },
-      { nom: '100 €', signe: 'IV', montant: 100, detail: '1 h d’Amuzetoi pour 8 personnes en semaine' },
+      { nom: '30 €', signe: 'I', montant: 30, detail: '' },
+      { nom: '50 €', signe: 'II', montant: 50, detail: '' },
+      { nom: '80 €', signe: 'III', montant: 80, detail: 'Le menu Campagne d’Italie et deux verres de vin corse' },
+      { nom: '100 €', signe: 'IV', montant: 100, detail: '' },
       { nom: '150 €', signe: 'V', montant: 150, detail: 'Deux menus Campagne d’Italie et deux verres de vin corse' },
       { nom: 'Autre montant', signe: '✧', detail: 'Précisez-le à la dernière étape' } ] },
     { id: 'pour', type: 'cadeau', resume: 'Pour', surtitre: 'Le bon sera à son nom', question: 'À qui l’offrez-vous ?' },

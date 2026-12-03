@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riceve l’agenda di e serate | NAPO</title>
-<meta name="description" content="Scrivite vi à l’agenda di u NAPO, Parigi 17: quiz di u marti, blind-test di u ghjovi, DJ set è cene à tema.">
+<meta name="description" content="Scrivite vi à l’agenda di u NAPO, Parigi 17: DJ set è cene à tema.">
 <link rel="canonical" href="https://lenapo.fr/agenda-co.html">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="NAPO | Ristorante corsu in Parigi 17">
@@ -33,14 +33,6 @@ tailwind.config = { theme: { extend: {
   .apparait.vu { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 
-  /* Le mot-logo AMUZETOI */
-  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
-  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
-  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
-  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
-  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
 </style>
 <link rel="alternate" hreflang="fr" href="https://lenapo.fr/agenda.html"><link rel="alternate" hreflang="en" href="https://lenapo.fr/agenda-en.html"><link rel="alternate" hreflang="it" href="https://lenapo.fr/agenda-it.html"><link rel="alternate" hreflang="es" href="https://lenapo.fr/agenda-es.html"><link rel="alternate" hreflang="co" href="https://lenapo.fr/agenda-co.html"><link rel="alternate" hreflang="x-default" href="https://lenapo.fr/agenda.html"><style>.napo-langues{display:flex;align-items:center;gap:.45rem}.napo-langues a{display:block;line-height:0;opacity:.55;transition:opacity .2s,transform .2s;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.napo-langues a:hover{opacity:1;transform:translateY(-1px)}.napo-langues a[aria-current]{opacity:1;box-shadow:0 0 0 2px #cab990}.napo-langues svg,.napo-langues img{display:block}@media (max-width:420px){.napo-langues{gap:.3rem}.napo-langues svg,.napo-langues img{width:18px;height:12px}}</style><script>window.NAPO_LOCALE = "fr-FR";</script><script src="i18n-co.js"></script><script src="i18n.js"></script>
 </head>
@@ -85,8 +77,6 @@ tailwind.config = { theme: { extend: {
   apres: [['C’est noté', 'Votre adresse rejoint la liste de l’agenda du NAPO.'], ['Chaque mois', 'L’agenda des soirées, les nouveautés et les offres.'], ['À tout moment', 'Un simple message à event@lenapo.fr suffit pour vous désinscrire.']],
   etapes: [
     { id: 'envies', type: 'multi', resume: 'Envies', surtitre: 'Choisissez ce qui vous tente', question: 'Qu’est-ce qui vous intéresse ?', choix: [
-      { nom: 'Le quiz du mardi', detail: 'Les équipes s’affrontent' },
-      { nom: 'Le blind-test du jeudi', detail: 'Années 80 et autres thèmes' },
       { nom: 'Les DJ sets', detail: 'Quand la table se prolonge tard' },
       { nom: 'Les dîners à thème', detail: 'La Corse à l’honneur' },
       { nom: 'Les offres et nouveautés', detail: 'Bons plans et nouvelle carte' } ] },
