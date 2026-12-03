@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAPO | Ristorante corso a Parigi 17 – Ternes</title>
+<meta name="description" content="NAPO, cucina corsa contemporanea a due passi da Les Ternes. 4-6 rue Pierre Demours, 75017 Parigi. Menù, menù degustazione e prenotazione online.">
+<link rel="canonical" href="https://lenapo.fr/index-it.html">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="NAPO | Ristorante corso a Parigi 17">
+<meta property="og:description" content="La Corsica mette radici a Parigi. Cucina corsa contemporanea a due passi da Les Ternes.">
+<meta property="og:image" content="https://lenapo.fr/hero.webp">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bordeaux: '#650305', terre: '#a83c2d', nuit: '#17203a', creme: '#f3eee5', ivoire: '#fffaf0', or: '#a27a39', sable: '#cab990', encre: '#171714' },
+  fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['Manrope', 'system-ui', 'sans-serif'] },
+} } };
+</script>
+<style>
+  /* Les liens du menu s'arrêtent juste sous le menu fixe, sans laisser voir la section précédente */
+  section[id] { scroll-margin-top: calc(var(--entete, 76px) - 1px); }
+  .lien { position: relative; }
+  .lien::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px; background: currentColor; transition: right .25s ease; }
+  .lien:hover::after, .lien:focus-visible::after { right: 0; }
+  .btn { gap: .5rem; padding: .85rem 1.6rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(23,32,58,.55); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #a27a39; outline-offset: 3px; }
+  .apparait { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .apparait.vu { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+
+  /* En-tête flottant en verre dépoli : transparent en haut de page, plus dense au défilement */
+  .verre { background: rgba(23,23,20,.22); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,250,240,.16); transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .verre-plein, #entete.defile .verre { background: rgba(23,32,58,.82); border-color: rgba(202,185,144,.28); box-shadow: 0 18px 40px -22px rgba(0,0,0,.6); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .verre { background: rgba(23,32,58,.92); } }
+
+  /* Réservation rapide intégrée au hero */
+  .resa label { display: block; font-size: .64rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #cab990; }
+  .resa input, .resa select { width: 100%; margin-top: .35rem; background: transparent; border: 0; border-bottom: 1px solid rgba(255,250,240,.3); padding: .45rem 0; color: #fff; font-size: 1.05rem; color-scheme: dark; border-radius: 0; }
+  .resa select option { color: #17203a; }
+  .resa input:focus, .resa select:focus { outline: none; border-bottom-color: #cab990; }
+
+  /* Grille Bento */
+  .tuile { position: relative; overflow: hidden; isolation: isolate; }
+  .tuile img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .tuile:hover img { transform: scale(1.06); }
+  .tuile .voile { position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,23,20,.85), rgba(23,23,20,.05) 60%); z-index: -1; }
+
+  /* Parallaxe légère (désactivée si l'utilisateur réduit les animations) */
+  [data-parallaxe] { will-change: transform; }
+
+  /* Plan en niveaux de gris, couleur au survol */
+
+  /* Le mot-logo AMUZETOI */
+  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
+  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
+  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
+  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
+  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"NAPO","url":"https://lenapo.fr/","email":"contact@lenapo.fr","telephone":"+33180871315","servesCuisine":"Cuisine corse contemporaine","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"02:00"}],"image":"https://lenapo.fr/hero.webp","menu":"https://lenapo.fr/#carte","address":{"@type":"PostalAddress","streetAddress":"4-6 rue Pierre Demours","postalCode":"75017","addressLocality":"Paris","addressCountry":"FR"},"potentialAction":{"@type":"ReserveAction","target":"https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=it"}}
+</script>
+<link rel="alternate" hreflang="fr" href="https://lenapo.fr/"><link rel="alternate" hreflang="en" href="https://lenapo.fr/index-en.html"><link rel="alternate" hreflang="it" href="https://lenapo.fr/index-it.html"><link rel="alternate" hreflang="es" href="https://lenapo.fr/index-es.html"><link rel="alternate" hreflang="co" href="https://lenapo.fr/index-co.html"><link rel="alternate" hreflang="x-default" href="https://lenapo.fr/"><style>.napo-langues{display:flex;align-items:center;gap:.45rem}.napo-langues a{display:block;line-height:0;opacity:.55;transition:opacity .2s,transform .2s;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.napo-langues a:hover{opacity:1;transform:translateY(-1px)}.napo-langues a[aria-current]{opacity:1;box-shadow:0 0 0 2px #cab990}.napo-langues svg,.napo-langues img{display:block}@media (max-width:420px){.napo-langues{gap:.3rem}.napo-langues svg,.napo-langues img{width:18px;height:12px}}</style><script>window.NAPO_LOCALE = "it-IT";</script><script src="i18n-it.js"></script><script src="i18n.js"></script>
+</head>
+<body class="bg-white font-sans text-nuit antialiased lining-nums">
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">Vai al contenuto</a>
+
+<!-- Navigation -->
+<header id="entete" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white sm:px-6 sm:pt-4">
+  <div class="verre mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="#haut" class="block shrink-0"><img src="logo-napo.png" alt="NAPO" width="1607" height="365" class="h-7 w-auto sm:h-8"></a>
+    <nav class="hidden items-center gap-4 whitespace-nowrap text-[.66rem] font-semibold uppercase tracking-[.1em] xl:flex 2xl:gap-6 2xl:text-[.72rem] 2xl:tracking-[.14em]" aria-label="Navigazione principale">
+      <a class="lien" href="#carte">Il Menù</a>
+      <a class="lien" href="#esprit">Lo Spirito</a>
+      <a class="lien" href="#chef">Lo Chef</a>
+      <a class="lien" href="#evenements">Eventi</a>
+      <a class="lien" href="#amuzetoi">AMUZETOI</a>
+      <a class="lien" href="#offres">Offerte</a>
+      <a class="lien" href="#infos">Info &amp; Orari</a>
+    </nav>
+    <div class="flex shrink-0 items-center gap-3"><nav class="napo-langues" aria-label="Langue / Language"><a href="index.html" hreflang="fr" lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></a><a href="index-en.html" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" width="21" height="14" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="7"/></g></svg></a><a href="index-it.html" hreflang="it" lang="it" title="Italiano" aria-current="true" aria-label="Italiano"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></a><a href="index-es.html" hreflang="es" lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></a><a href="index-co.html" hreflang="co" lang="co" title="Corsu" aria-label="Corsu"><img src="data:image/png;base64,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" width="21" height="14" alt="" style="display:block"></a></nav>
+      <a href="https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=it" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center hidden bg-bordeaux text-white hover:bg-terre sm:inline-flex">Prenota un tavolo</a>
+      <button id="burger" class="grid h-11 w-11 place-items-center xl:hidden" aria-label="Apri il menù" aria-expanded="false" aria-controls="menu-mobile">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="menu-mobile" class="verre verre-plein mx-auto mt-2 hidden max-w-7xl px-5 pb-6 pt-2 text-white xl:hidden" aria-label="Navigazione mobile">
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#carte">Il Menù</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#esprit">Lo Spirito</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#chef">Lo Chef</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#evenements">Eventi</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#amuzetoi">AMUZETOI</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#offres">Offerte</a>
+    <a class="block border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[.16em]" href="#infos">Info &amp; Orari</a>
+    <a href="https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=it" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center mt-5 w-full bg-bordeaux text-white">Prenota un tavolo</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<!-- Hero -->
+<section id="haut" class="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-encre text-white">
+  <img src="hero.webp" alt="La sala del NAPO: tavola apparecchiata sotto un grande quadro con cornice dorata, lampade rosse" class="absolute inset-0 h-full w-full scale-105 object-cover" data-parallaxe="0.18" fetchpriority="high">
+  <div class="absolute inset-0 bg-gradient-to-t from-encre via-encre/50 to-encre/40"></div>
+  <div class="relative mx-auto w-full max-w-7xl px-4 pt-36 sm:px-8">
+    <p class="apparait text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">Ristorante corso · Parigi 17 · Tra mare e macchia</p>
+    <h1 class="apparait mt-5 max-w-5xl font-serif text-[3.4rem] font-semibold leading-[.88] sm:text-8xl lg:text-[8rem]">La Corsica mette radici <em class="font-medium text-sable">a Parigi.</em></h1>
+    <p class="apparait mt-7 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">Il prisuttu tagliato a mano, il brocciu che gratina, il profumo della macchia dopo la pioggia. A due passi da Les Ternes, una tavola corsa che non sussurra.</p>
+  </div>
+
+  <!-- Réservation rapide -->
+  <div class="relative mx-auto mt-10 w-full max-w-7xl px-4 pb-6 sm:mt-14 sm:px-8 sm:pb-10">
+    <form id="resa" class="resa verre grid grid-cols-2 gap-x-4 gap-y-5 p-5 sm:p-6 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end lg:gap-8" aria-label="Prenota un tavolo">
+      <div><label for="resa-date">Data</label><input id="resa-date" type="date" required></div>
+      <div><label for="resa-heure">Ora</label><select id="resa-heure"></select></div>
+      <div class="col-span-2 sm:col-span-1"><label for="resa-pax">Ospiti</label><select id="resa-pax"></select></div>
+      <button type="submit" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre col-span-2 sm:col-span-1 lg:col-span-1">Vedi disponibilità</button>
+      <p id="resa-info" class="col-span-2 text-xs text-white/70 lg:col-span-4" aria-live="polite"><span id="resa-msg">Conferma immediata sulla nostra pagina di prenotazione.</span> Oltre 12 ospiti, <a class="lien text-sable" href="evenement-it.html">raccontateci il vostro evento</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- La maison en un coup d'œil : grille Bento -->
+<section aria-labelledby="bento-titre" class="bg-encre px-4 pb-20 pt-6 text-white sm:px-8 sm:pb-28">
+  <div class="mx-auto max-w-7xl">
+    <h2 id="bento-titre" class="sr-only">La casa in un colpo d’occhio</h2>
+    <div class="grid auto-rows-[15rem] gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[13.5rem]">
+      <a href="#carte" class="tuile apparait group flex flex-col justify-end p-6 sm:col-span-2 sm:row-span-2">
+        <img src="civet.jpg" alt="Civet di cinghiale alle olive" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy"><span class="voile"></span>
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Piatto simbolo</p>
+        <h3 class="mt-2 font-serif text-4xl font-semibold leading-none sm:text-5xl">Il cinghiale, <em class="font-medium text-sable">cotto a lungo.</em></h3>
+        <span class="lien mt-4 self-start text-[.72rem] font-bold uppercase tracking-[.16em]">Vedi il menù →</span>
+      </a>
+      <a href="#carte" class="tuile apparait flex flex-col justify-end p-6">
+        <img src="cannelloni.jpg" alt="Cannelloni al brocciu gratinati" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy"><span class="voile"></span>
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Fatto in casa</p>
+        <h3 class="mt-1 font-serif text-2xl font-semibold leading-tight">Cannelloni d’Ajaccio al brocciu</h3>
+      </a>
+      <div class="apparait flex flex-col justify-between bg-bordeaux p-6">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Menù degustazione</p>
+        <p class="font-serif text-5xl font-semibold leading-none">6 · 8 · 10 <span class="block text-xl font-medium italic text-sable">portate, da 64 a 111 €</span></p>
+        <a href="#carte" data-onglet="degustation" class="lien self-start text-[.72rem] font-bold uppercase tracking-[.16em]">Scoprili →</a>
+      </div>
+      <a href="#infos" class="tuile apparait flex flex-col justify-end p-6 sm:col-span-2">
+        <img src="salle.jpg" alt="La sala del NAPO, poltrone e luci soffuse" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy"><span class="voile"></span>
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">L’atmosfera</p>
+        <h3 class="mt-1 font-serif text-3xl font-semibold leading-tight">Cornici dorate, luci soffuse, <em class="font-medium text-sable">tavolate che durano.</em></h3>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=NAPO%20restaurant%20corse%204%20rue%20Pierre%20Demours%2075017%20Paris" target="_blank" rel="noopener" class="apparait group flex flex-col justify-between border border-sable/30 bg-nuit p-6 transition hover:border-sable">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Le vostre recensioni</p>
+        <p class="font-serif text-2xl font-semibold leading-tight">Sono i nostri ospiti a parlarne meglio.</p>
+        <span class="lien self-start text-[.72rem] font-bold uppercase tracking-[.16em]">Leggi le recensioni Google →</span>
+      </a>
+      <a href="#amuzetoi" class="tuile apparait flex flex-col justify-end p-6">
+        <img src="salle-sacre.jpg" alt="Progetto di arredo del Sacre: pareti rosse, corona al neon" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy"><span class="voile"></span>
+        <p class="text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Dopo cena</p>
+        <h3 class="mt-1 font-serif text-2xl font-semibold leading-tight">Karaoke, blind test e quiz in sala privata</h3>
+      </a>
+      <div class="apparait flex flex-col justify-center bg-creme p-6 text-center text-nuit sm:col-span-2 lg:col-span-2">
+        <p class="font-serif text-3xl italic leading-tight text-bordeaux sm:text-4xl">« Per l’onore è per a Corsica »</p>
+        <p class="mt-3 text-[.68rem] font-bold uppercase tracking-[.28em] text-or">Il motto della casa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- La Carte -->
+<section id="carte" class="scroll-mt-20 bg-creme px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-5xl">
+    <div class="apparait text-center">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Il Menù</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold text-bordeaux sm:text-6xl">Tra mare <em class="font-medium text-terre">e macchia.</em></h2>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-nuit/80">Da condividere al centro della tavola, alla carta o in menù degustazione, con i vini corsi della casa.</p>
+    </div>
+
+    <div id="onglets" role="tablist" aria-label="Sezioni del menù" class="mt-10 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center"></div>
+    <div id="panneau" role="tabpanel" tabindex="0" class="mt-8 min-h-[24rem]"></div>
+
+    <p class="mt-8 flex items-center justify-center gap-2 text-sm text-nuit/70"><span class="rounded-full border border-or/60 px-2 py-0.5 text-[.65rem] font-bold uppercase tracking-wider text-or">Fatto in casa</span> Piatto preparato sul posto con prodotti freschi.</p>
+    <p class="mt-2 text-center text-sm text-nuit/70">Prezzi in euro, tasse e servizio inclusi · Elenco degli allergeni disponibile su richiesta al nostro staff.</p>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <a class="btn inline-flex items-center justify-center border border-nuit/25 bg-white text-nuit hover:border-bordeaux hover:text-bordeaux" href="napo-u-spuntinu.pdf" target="_blank" rel="noopener">U Spuntinu (PDF)</a>
+      <a class="btn inline-flex items-center justify-center border border-nuit/25 bg-white text-nuit hover:border-bordeaux hover:text-bordeaux" href="napo-carte.pdf" target="_blank" rel="noopener">Menù alla carta (PDF)</a>
+      <a class="btn inline-flex items-center justify-center border border-nuit/25 bg-white text-nuit hover:border-bordeaux hover:text-bordeaux" href="napo-menus-degustation.pdf" target="_blank" rel="noopener">Menù degustazione (PDF)</a>
+      <a class="btn inline-flex items-center justify-center border border-nuit/25 bg-white text-nuit hover:border-bordeaux hover:text-bordeaux" href="napo-vins-boissons.pdf" target="_blank" rel="noopener">Vini &amp; bevande (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- L'Esprit -->
+<section id="esprit" class="scroll-mt-20 px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="apparait grid grid-cols-2 gap-4">
+      <img src="civet.jpg" alt="Civet di cinghiale alle olive" class="aspect-[2/3] w-full object-cover" data-parallaxe="-0.06" loading="lazy">
+      <img src="cannelloni.jpg" alt="Cannelloni al brocciu gratinati" class="mt-10 aspect-[2/3] w-full object-cover" data-parallaxe="0.08" loading="lazy">
+    </div>
+    <div class="apparait">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">La storia di NAPO</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Un nome da imperatore. <em class="font-medium text-terre">Una tavola di carattere.</em></h2>
+      <p class="mt-6 leading-relaxed text-nuit/85">NAPO nasce dal gusto per i grandi contrasti: l’eredità corsa e l’energia di Parigi, le cornici dorate e i colori che rifiutano di sussurrare, il rito della tavola e la voglia di rompere gli schemi.</p>
+      <p class="mt-4 leading-relaxed text-nuit/85">A due passi da Les Ternes, al 4-6 rue Pierre Demours, questo ristorante corso a Parigi 17 immagina una sala dove si viene tanto per mettersi a tavola quanto per entrare in una scenografia. Una cucina corsa autentica, rivisitata con modernità: prisuttu, lonzu e coppa, brocciu, castagna ed erbe della macchia.</p>
+      <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-sable/60 pt-6 text-center">
+        <div><dt class="font-serif text-3xl font-semibold text-bordeaux">3</dt><dd class="mt-1 text-xs uppercase tracking-widest text-nuit/70">menù degustazione</dd></div>
+        <div><dt class="font-serif text-3xl font-semibold text-bordeaux">6 · 8 · 10</dt><dd class="mt-1 text-xs uppercase tracking-widest text-nuit/70">portate</dd></div>
+        <div><dt class="font-serif text-3xl font-semibold text-bordeaux">17<sup>°</sup></dt><dd class="mt-1 text-xs uppercase tracking-widest text-nuit/70">Paris · Ternes</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Le chef -->
+<section id="chef" aria-labelledby="chef-titre" class="overflow-hidden bg-nuit px-4 py-20 text-white sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div class="apparait relative overflow-hidden">
+      <img src="viande.jpg" alt="Vitello stufato alle olive servito davanti a un busto in gesso" class="aspect-[4/5] w-full scale-110 object-cover" data-parallaxe="0.07" loading="lazy">
+      <p class="absolute bottom-0 left-0 bg-bordeaux px-5 py-3 text-[.68rem] font-bold uppercase tracking-[.28em] text-sable">Haute-Corse · Paris 17</p>
+    </div>
+    <div class="apparait">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">Lo chef</p>
+      <h2 id="chef-titre" class="mt-3 font-serif text-4xl font-semibold leading-none sm:text-6xl">C’era una volta <em class="font-medium text-sable">un borgo arroccato.</em></h2>
+      <p class="mt-6 leading-relaxed text-white/85">Lo Chef è nato in un piccolo borgo arroccato tra le montagne dell’Alta Corsica, circondato da castagni e macchia selvaggia.</p>
+      <p class="mt-4 leading-relaxed text-white/85">Fin da piccolo ha imparato a cucinare non dai libri, ma accanto alla nonna. Passava le mattine a raccogliere erbe selvatiche come la nepita e l’elicriso, e i pomeriggi a osservare la preparazione del brocciu fresco e la lenta affumicatura dei salumi nella cantina di famiglia.</p>
+      <blockquote class="mt-8 border-l-2 border-sable pl-6 font-serif text-2xl italic leading-snug text-sable sm:text-3xl">Per lui, ogni prodotto ha un’anima e una storia legata alla sua terra.</blockquote>
+      <p class="mt-8 leading-relaxed text-white/85">In Corsica, la sua filosofia diventa celebre in tutta l’isola. Rifiuta di avere un menù fisso: ogni mattina va a trovare i pescatori al porto e i pastori della montagna vicina, e cucina solo ciò che la natura e i produttori gli offrono quel giorno.</p>
+      <p class="mt-4 leading-relaxed text-white/85">A Parigi, resta fedele alla sua terra: i prodotti dell’isola, i gesti imparati dalla nonna e il gusto delle cose fatte con calma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Du maquis à la table -->
+<section id="produits" aria-labelledby="produits-titre" class="bg-creme px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="apparait max-w-3xl">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Dalla macchia alla tavola</p>
+      <h2 id="produits-titre" class="mt-3 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Un’isola intera <em class="font-medium text-terre">nel piatto.</em></h2>
+      <p class="mt-5 leading-relaxed text-nuit/85">La cucina corsa è nata dalla montagna più che dal mare: greggi in transumanza, castagneti che chiamavano « l’albero del pane », salumi lasciati stagionare tutto l’inverno. Al NAPO la serviamo come si condivide laggiù, al centro della tavola, con qualche libertà parigina.</p>
+    </div>
+    <div class="mt-12 grid gap-px bg-sable/50 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="apparait bg-creme p-7 transition hover:bg-ivoire">
+        <p class="font-serif text-5xl font-semibold leading-none text-or">I.</p>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-bordeaux">Prisuttu, lonzu, coppa</h3>
+        <p class="mt-3 text-[.95rem] leading-relaxed text-nuit/80">I grandi salumi dell’isola, salati e poi stagionati lentamente all’aria di montagna. Il prosciutto si prende il suo tempo: si taglia sottile, a mano, e si assaggia prima senza pane.</p>
+      </article>
+      <article class="apparait bg-creme p-7 transition hover:bg-ivoire">
+        <p class="font-serif text-5xl font-semibold leading-none text-or">II.</p>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-bordeaux">Il brocciu</h3>
+        <p class="mt-3 text-[.95rem] leading-relaxed text-nuit/80">Il formaggio fresco di siero di pecora o di capra, cuore della cucina corsa. Si trova ovunque: nella frittata, nei cannelloni d’Ajaccio e perfino nel dolce.</p>
+      </article>
+      <article class="apparait bg-creme p-7 transition hover:bg-ivoire">
+        <p class="font-serif text-5xl font-semibold leading-none text-or">III.</p>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-bordeaux">La castagna</h3>
+        <p class="mt-3 text-[.95rem] leading-relaxed text-nuit/80">A lungo la farina dei villaggi della Castagniccia. Dona ai piatti e ai dolci quel gusto dolce e affumicato che racconta l’inverno in montagna.</p>
+      </article>
+      <article class="apparait bg-creme p-7 transition hover:bg-ivoire">
+        <p class="font-serif text-5xl font-semibold leading-none text-or">IV.</p>
+        <h3 class="mt-4 font-serif text-2xl font-semibold text-bordeaux">La macchia</h3>
+        <p class="mt-3 text-[.95rem] leading-relaxed text-nuit/80">Nepita, mirto, elicriso, rosmarino: il profumo che si riconosce a occhi chiusi arrivando sull’isola. Queste erbe insaporiscono tradizionalmente i grandi stufati corsi.</p>
+      </article>
+    </div>
+    <p class="apparait mt-10 max-w-3xl font-serif text-2xl italic leading-snug text-bordeaux">E per accompagnare il tutto, vini dell’isola al calice o in bottiglia.</p>
+  </div>
+</section>
+
+<!-- La salle -->
+<section class="bg-bordeaux px-4 py-20 text-white sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="apparait max-w-2xl">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">La sala</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold leading-none sm:text-6xl">Prendete il potere <em class="font-medium text-sable">sulla sala.</em></h2>
+      <p class="mt-5 leading-relaxed text-white/85">Un arredo di carattere, luci calde e tavoli pensati per restare a lungo.</p>
+    </div>
+    <img src="salle.jpg" alt="La sala del NAPO, poltrone e luci soffuse" class="apparait mt-10 aspect-[1800/670] w-full object-cover" width="1800" height="670" loading="lazy">
+  </div>
+</section>
+
+<!-- Événements -->
+<section id="evenements" class="scroll-mt-20 px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+    <article class="apparait flex flex-col border border-sable/60 transition hover:border-bordeaux">
+      <canvas data-anim="tablee" class="aspect-[16/7] w-full bg-ivoire" aria-hidden="true"></canvas>
+      <div class="flex flex-1 flex-col p-8 sm:p-12">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Gruppi &amp; privatizzazione</p>
+      <h2 class="mt-3 font-serif text-3xl font-semibold text-bordeaux sm:text-4xl">Una tavola che unisce davvero.</h2>
+      <p class="mt-4 flex-1 leading-relaxed text-nuit/85">Pranzo di squadra, cena di famiglia o evento privato: NAPO immagina un momento su misura attorno a una cucina corsa contemporanea.</p>
+      <a href="evenement-it.html" class="btn inline-flex items-center justify-center mt-8 self-start bg-nuit text-white hover:bg-bordeaux">Raccontateci il vostro evento</a>
+      </div>
+    </article>
+    <article class="apparait flex flex-col bg-nuit text-white">
+      <canvas data-anim="salles" class="aspect-[16/7] w-full" aria-hidden="true"></canvas>
+      <div class="flex flex-1 flex-col p-8 sm:p-12">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">Karaoke · Blind test · Quiz</p>
+      <div class="mt-3"><span class="amuz inline-flex text-[2.2rem] sm:text-5xl" role="img" aria-label="Amuzetoi"><span class="amuz-l" style="--r:-7deg;--y:2%;animation-delay:0ms;color:#e6c98a" aria-hidden="true">A</span><span class="amuz-l" style="--r:5deg;--y:-4%;animation-delay:90ms;color:#d6543c" aria-hidden="true">M</span><span class="amuz-l" style="--r:-4deg;--y:3%;animation-delay:180ms;color:#ffffff" aria-hidden="true">U</span><span class="amuz-l" style="--r:8deg;--y:-2%;animation-delay:270ms;color:#e6c98a" aria-hidden="true">Z</span><span class="amuz-l" style="--r:-5deg;--y:4%;animation-delay:360ms;color:#d6543c" aria-hidden="true">E</span><span class="amuz-l" style="--r:6deg;--y:-5%;animation-delay:450ms;color:#ffffff" aria-hidden="true">T</span><span class="amuz-l amuz-o" style="--r:0deg;--y:0%;animation-delay:540ms" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0d0d10" stroke="#e6c98a" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#a83c2d"/><circle cx="50" cy="50" r="4" fill="#fffaf0"/><path d="M50 6 A44 44 0 0 1 94 50" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg></span><span class="amuz-l amuz-i" style="--r:-8deg;--y:-1%;animation-delay:630ms" aria-hidden="true"><svg viewBox="0 0 40 100"><rect x="8" y="0" width="24" height="34" rx="12" fill="#e6c98a"/><path d="M11 11h18M11 17h18M11 23h18" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/><path d="M13 46h14l-1.5 54h-11z" fill="#e6c98a"/></svg></span></span></div>
+      <h2 class="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Prendete il microfono.</h2>
+      <p class="mt-4 leading-relaxed text-white/85">Amuzetoi sono le nostre sale private. Tre giochi nella stessa sessione: passate dal karaoke al blind test e al quiz quando volete, il punteggio si somma. Una sessione dura un’ora e si prolunga a piacere. Dal lunedì al sabato, dalle 14 all’1.</p>
+      <ul class="mt-5 flex-1 space-y-1 text-sm text-white/80">
+        <li><span class="font-serif text-lg font-semibold text-white">Le Boudoir de Joséphine</span> · da 2 a 6 persone</li>
+        <li><span class="font-serif text-lg font-semibold text-white">Le Bivouac</span> · da 2 a 10 persone</li>
+        <li><span class="font-serif text-lg font-semibold text-white">Le Sacre</span> · da 4 a 14 persone</li>
+      </ul>
+      <p class="mt-5 font-serif text-xl text-sable">A persona e all’ora: 12 € in settimana · 14 € il sabato · 16 € il venerdì e il sabato sera</p>
+      <a href="karaoke-it.html" class="btn inline-flex items-center justify-center mt-8 self-start border border-white/70 text-white hover:bg-white hover:text-nuit">Prenota una sala</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- AMUZETOI : les salles -->
+<section id="amuzetoi" class="scroll-mt-20 px-4 pb-20 sm:px-8 sm:pb-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="apparait max-w-3xl">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Karaoke · Blind test · Quiz</p>
+      <div class="mt-4"><span class="amuz inline-flex text-[2.9rem] sm:text-8xl" role="img" aria-label="Amuzetoi"><span class="amuz-l" style="--r:-7deg;--y:2%;animation-delay:0ms;color:#650305" aria-hidden="true">A</span><span class="amuz-l" style="--r:5deg;--y:-4%;animation-delay:90ms;color:#a27a39" aria-hidden="true">M</span><span class="amuz-l" style="--r:-4deg;--y:3%;animation-delay:180ms;color:#a83c2d" aria-hidden="true">U</span><span class="amuz-l" style="--r:8deg;--y:-2%;animation-delay:270ms;color:#17203a" aria-hidden="true">Z</span><span class="amuz-l" style="--r:-5deg;--y:4%;animation-delay:360ms;color:#a27a39" aria-hidden="true">E</span><span class="amuz-l" style="--r:6deg;--y:-5%;animation-delay:450ms;color:#650305" aria-hidden="true">T</span><span class="amuz-l amuz-o" style="--r:0deg;--y:0%;animation-delay:540ms" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#17203a" stroke="#a27a39" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#a83c2d"/><circle cx="50" cy="50" r="4" fill="#fffaf0"/><path d="M50 6 A44 44 0 0 1 94 50" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg></span><span class="amuz-l amuz-i" style="--r:-8deg;--y:-1%;animation-delay:630ms" aria-hidden="true"><svg viewBox="0 0 40 100"><rect x="8" y="0" width="24" height="34" rx="12" fill="#a83c2d"/><path d="M11 11h18M11 17h18M11 23h18" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/><path d="M13 46h14l-1.5 54h-11z" fill="#a83c2d"/></svg></span></span></div>
+      <h2 class="mt-6 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Tre sale, <em class="font-medium text-terre">tre atmosfere.</em></h2>
+      <p class="mt-5 leading-relaxed text-nuit/85">Ogni sala è privata e racconta un momento dell’epopea. In tutte i tre giochi sono inclusi: passate dal karaoke al blind test e al quiz quando volete, il punteggio si somma. Una sessione dura un’ora e si prolunga a piacere.</p>
+    </div>
+    <ul class="apparait mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4"><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">3 giochi inclusi</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Audio professionale</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Schermi HD</li><li class="border border-sable/60 bg-white px-4 py-3 text-center text-[.72rem] font-bold uppercase tracking-[.16em] text-nuit">Sale climatizzate</li></ul>
+    <ul class="apparait mt-3 grid gap-3 md:grid-cols-3"><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">÷</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Pagamento diviso</span><span class="block text-sm leading-relaxed text-nuit/75">Ognuno paga la sua parte: il sito calcola l’importo a persona e prepara il messaggio da inviare al gruppo.</span></span></li><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">↺</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Cancellazione gratuita</span><span class="block text-sm leading-relaxed text-nuit/75">Senza costi fino a 72 ore prima del vostro arrivo. La scadenza compare sul vostro riepilogo.</span></span></li><li class="flex items-start gap-3 border border-sable/60 bg-white p-5"><span class="font-serif text-3xl leading-none text-or" aria-hidden="true">+</span><span><span class="block font-serif text-xl font-semibold text-bordeaux">Prolungamento sul posto</span><span class="block text-sm leading-relaxed text-nuit/75">Voglia di continuare? Aggiungete un’ora sul posto, secondo disponibilità.</span></span></li></ul>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <div class="overflow-hidden"><img src="salle-boudoir-de-josephine.jpg" alt="Progetto di arredo del Boudoir de Joséphine: velluto rosso, cornici luminose e panche" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
+        <div class="flex flex-1 flex-col p-7">
+          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La più intima</p>
+          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Boudoir de Joséphine</h3>
+          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">da 2 a 6 persone</p>
+          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Velluto rosso, cornici luminose e luce soffusa: il salotto dell’Imperatrice. La sala dei piccoli gruppi e dei duetti audaci.</p>
+        </div>
+      </article>
+      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <div class="overflow-hidden"><img src="salle-bivouac.jpg" alt="Progetto di arredo del Bivouac: pareti rosse, neon e sgabelli" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
+        <div class="flex flex-1 flex-col p-7">
+          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La più calorosa</p>
+          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Bivouac</h3>
+          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">da 2 a 10 persone</p>
+          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Rosso brace e legno scuro, il calore della vigilia di una battaglia. Ideale per una compagnia di amici o un afterwork.</p>
+        </div>
+      </article>
+      <article class="apparait group flex flex-col overflow-hidden border border-sable/60 bg-white transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <div class="overflow-hidden"><img src="salle-sacre.jpg" alt="Progetto di arredo del Sacre: pareti rosse, corona al neon e panche" class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"></div>
+        <div class="flex flex-1 flex-col p-7">
+          <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">La più grande</p>
+          <h3 class="mt-2 font-serif text-3xl font-semibold leading-tight text-bordeaux">Le Sacre</h3>
+          <p class="mt-1 text-sm font-bold uppercase tracking-[.16em] text-nuit/70">da 4 a 14 persone</p>
+          <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Rosso imperiale e oro: la grande sala, quella dove ci si incorona da soli al microfono. Per i compleanni e le grandi tavolate.</p>
+        </div>
+      </article>
+    </div>
+    <div class="apparait mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a href="karaoke-it.html" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre">Prenota una sala</a>
+      <p class="text-sm text-nuit/70">Da 12 € a persona e all’ora · dal lunedì al sabato, dalle 14 all’1<br>Immagini del progetto di arredo: le sale sono in fase di trasformazione.</p>
+    </div>
+    <div class="apparait mt-14 max-w-3xl">
+      <h3 class="font-serif text-3xl font-semibold text-bordeaux">Le domande che ci fate</h3>
+      <div class="mt-4 border-t border-sable/60">
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Quanto dura una sessione?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Un’ora. Potete prenotare più ore di seguito, o prolungare sul posto secondo disponibilità.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Bisogna scegliere tra karaoke, blind test e quiz?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">No. I tre giochi sono inclusi in ogni sala: passate dall’uno all’altro quando volete, e il punteggio si somma.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Quanti possiamo essere in una sala?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Da 2 a 6 persone nel Boudoir de Joséphine, da 2 a 10 nel Bivouac, da 4 a 14 nel Sacre.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Si possono prenotare più sale?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Sì, fino a 30 persone unendo le tre sale. Per un torneo tra sale, ditecelo nella vostra richiesta.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Si può pagare ognuno la propria parte?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Sì. Alla fine della richiesta, il sito calcola la quota di ciascuno e prepara un messaggio da condividere con il gruppo. Il link di pagamento vi viene inviato con la conferma.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">E se dobbiamo annullare?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">La cancellazione è gratuita fino a 72 ore prima del vostro arrivo. Scriveteci a event@lenapo.fr o chiamate il +33 1 80 87 13 15.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Si può cenare sul posto?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Sì: il NAPO è prima di tutto un ristorante corso. Cenate prima o dopo la sessione, o ordinate taglieri da condividere.</p>
+      </details>
+      <details class="group border-b border-sable/60 py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold text-nuit transition-colors hover:text-bordeaux">Quando sono aperte le sale?<span class="text-2xl text-or transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 leading-relaxed text-nuit/80">Dal lunedì al sabato, dalle 14 all’1 di notte.</p>
+      </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offres -->
+<section id="offres" class="scroll-mt-20 bg-creme px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="apparait max-w-2xl">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Le offerte</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold leading-none text-bordeaux sm:text-6xl">Buone ragioni <em class="font-medium text-terre">per tornare.</em></h2>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">AMUZETOI · Tariffe</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">12 € in settimana, 14 € il sabato</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">A persona e all’ora, in sala AMUZETOI: karaoke, blind test e quiz nella stessa sessione. Dal lunedì al sabato, dalle 14 all’1.</p>
+        <a href="karaoke-it.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Prenota una sala →</a>
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fasce tranquille</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">12 € dal lunedì al mercoledì e prima delle 19</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">A persona e all’ora: il miglior prezzo della settimana, a inizio settimana e a inizio serata.</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Ore di punta</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">16 € il venerdì e il sabato sera</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">A persona e all’ora, dalle 19, nelle due serate più richieste della settimana.</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Formula</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Sessione + un calice: da 18 €</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">A persona in settimana: un’ora in sala AMUZETOI (12 €) e un calice di vino corso, bianco, rosato o rosso (6 €).</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Formula</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Sessione + tagliere corso: da 20 €</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">A persona in settimana, in quattro: un’ora in sala (12 €) e un tagliere Les Grognards da condividere, prisuttu, lonzu e coppa di Corsica (31 €).</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Formula</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Cena corsa + sessione: da 76 €</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Il vero plus del NAPO: il menù degustazione Campagne d’Italie in 6 portate (64 €), poi un’ora in sala AMUZETOI (12 €). A persona in settimana.</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Aziende</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Afterwork e seminari</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Per i vostri team: sale Amuzetoi, taglieri da condividere e cena, con un preventivo a persona IVA esclusa.</p>
+        <a href="evenement-it.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Chiedi un preventivo →</a>
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Compleanno</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Un pensiero per il festeggiato</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Per ogni prenotazione di gruppo, la casa offre un dolce o un calice al festeggiato. Ditecelo quando prenotate.</p>
+        <a href="karaoke-it.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Festeggia un compleanno →</a>
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Appuntamenti</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Quiz il martedì, blind test il giovedì</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Due appuntamenti ogni settimana: il quiz del martedì e il blind test anni ’80 del giovedì. Venite a difendere il vostro titolo.</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Fedeltà</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">La quinta sessione in omaggio</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Chiedete la vostra carta fedeltà: viene timbrata a ogni visita. Dopo quattro sessioni, la quinta la offre la casa.</p>
+        
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Buoni regalo</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Regalate una serata al NAPO</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Un buono regalo per una sessione Amuzetoi o una cena corsa, da regalare tutto l’anno.</p>
+        <a href="bon-cadeau-it.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Regala un buono →</a>
+      </article>
+      <article class="apparait flex flex-col border border-sable/60 bg-white p-7 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+        <p class="text-[.68rem] font-bold uppercase tracking-[.25em] text-or">Le serate</p>
+        <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-bordeaux">Ricevete l’agenda della casa</h3>
+        <p class="mt-3 flex-1 text-[.95rem] leading-relaxed text-nuit/80">Cene, DJ set, quiz e appuntamenti speciali: iscrivetevi per essere avvisati per primi.</p>
+        <a href="agenda-it.html" class="lien mt-5 self-start text-[.72rem] font-bold uppercase tracking-[.16em] text-bordeaux">Iscrivimi →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Infos pratiques -->
+<section id="infos" class="scroll-mt-20 px-4 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+    <div class="apparait">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-terre">Info &amp; prenotazioni</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold text-bordeaux sm:text-6xl">Benvenuti <em class="font-medium text-terre">in casa vostra.</em></h2>
+      <dl class="mt-8 space-y-6">
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Indirizzo</dt><dd class="mt-1 text-lg">4-6 rue Pierre Demours, 75017 Paris<br><span class="text-sm text-nuit/70">A due passi da Place des Ternes</span></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Come arrivare</dt><dd class="mt-1 text-lg">Metro Argentine (linea 1) o Ternes (linea 2)<br><span class="text-sm text-nuit/70">Bus 43, fermata Saint-Ferdinand</span></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Telefono</dt><dd class="mt-1 text-lg"><a class="lien" href="tel:+33180871315">01 80 87 13 15</a></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">E-mail</dt><dd class="mt-1 text-lg"><a class="lien" href="mailto:contact@lenapo.fr">contact@lenapo.fr</a></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Instagram</dt><dd class="mt-1 text-lg"><a class="lien" href="https://www.instagram.com/napo_restocorse/" target="_blank" rel="noopener">@napo_restocorse</a></dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-[.2em] text-or">Orari</dt><dd class="mt-1 text-lg">Dal lunedì al venerdì, dalle 8 alle 2<br>Il sabato, dalle 17 alle 2<br><span class="text-sm text-nuit/70">Chiuso la domenica · sale Amuzetoi dal lunedì al sabato, dalle 14 all’1</span></dd></div>
+      </dl>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="https://bookings.zenchef.com/results?rid=388299&pid=1001&lang=it" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre">Prenota un tavolo</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=4%2F6%20rue%20Pierre%20Demours%2075017%20Paris" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center border border-nuit/30 text-nuit hover:border-bordeaux hover:text-bordeaux">Indicazioni</a>
+      </div>
+    </div>
+    <div class="apparait min-h-[22rem] overflow-hidden border border-sable/60 bg-creme">
+      <a href="https://www.google.com/maps/search/?api=1&query=4%2F6%20rue%20Pierre%20Demours%2075017%20Paris" target="_blank" rel="noopener" class="group relative block h-full" aria-label="Apri la mappa in Google Maps">
+        <img src="plan.jpg" alt="Mappa del quartiere Ternes: il NAPO al 4-6 rue Pierre Demours, tra le metro Ternes (linea 2) e Argentine (linea 1)" width="1400" height="900" class="h-full min-h-[22rem] w-full object-cover" loading="lazy">
+        <span class="absolute bottom-10 left-4 bg-white/95 px-4 py-2 text-[.7rem] font-bold uppercase tracking-[.16em] text-nuit shadow transition group-hover:bg-bordeaux group-hover:text-white">Ingrandisci la mappa ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-encre px-4 py-12 text-white/80 sm:px-8">
+  <div class="mx-auto mb-12 grid max-w-7xl gap-6 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_1fr] md:items-end">
+    <div>
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">La lettera privata</p>
+      <p class="mt-3 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">Cene, DJ set, quiz e serate speciali: <em class="font-medium text-sable">siate i primi a saperlo.</em></p>
+    </div>
+    <a href="agenda-it.html" class="btn inline-flex items-center justify-center self-end border border-sable/70 text-white hover:bg-sable hover:text-nuit md:justify-self-end">Iscrivimi all’agenda</a>
+  </div>
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="font-serif text-4xl font-semibold tracking-[.18em] text-white">NAPO</p>
+      <p class="mt-2 text-sm">Cucina corsa contemporanea · 4-6 rue Pierre Demours, 75017 Parigi</p>
+      <p class="mt-1 text-sm">Dal lunedì al venerdì dalle 8 alle 2 · il sabato dalle 17 alle 2 · chiuso la domenica</p>
+      <p class="mt-1 font-serif text-lg italic text-sable">Per l’onore è per a Corsica</p>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Piè di pagina">
+      <a class="lien" href="https://www.instagram.com/napo_restocorse/" target="_blank" rel="noopener">Instagram</a>
+      <a class="lien" href="tel:+33180871315">01 80 87 13 15</a>
+      <a class="lien" href="mentions-legales.html">Note legali</a>
+      <a class="lien" href="cgv.html">Condizioni di vendita</a>
+    </nav>
+  </div>
+  <p class="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-6 text-xs text-white/50">© <span id="annee">2026</span> Ristorante corso NAPO. Tutti i diritti riservati. L’abuso di alcol è pericoloso per la salute, bevete responsabilmente.</p>
+</footer>
+
+<script src="carte.js"></script>
+<script src="animations.js"></script>
+<script>
+(() => {
+  // En-tête : fond plein dès qu'on quitte le haut de page
+  const entete = document.getElementById('entete');
+  const majEntete = () => {
+    const plein = window.scrollY > 40 || !menu.classList.contains('hidden');
+    entete.classList.toggle('defile', plein);
+  };
+  // Menu mobile
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu-mobile');
+  const basculer = (ouvert) => {
+    menu.classList.toggle('hidden', !ouvert);
+    burger.setAttribute('aria-expanded', String(ouvert));
+    burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    majEntete();
+  };
+  burger.addEventListener('click', () => basculer(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => basculer(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') basculer(false); });
+  window.addEventListener('scroll', majEntete, { passive: true });
+  majEntete();
+  const hautEntete = () => entete.firstElementChild.offsetTop + entete.firstElementChild.offsetHeight + 8;
+  const majMarge = () => document.documentElement.style.setProperty('--entete', hautEntete() + 'px');
+  window.addEventListener('resize', majMarge);
+  majMarge();
+  // Liens du menu : la page se cale sur la section, puis se recale si la mise en page a bougé
+  // (styles Tailwind générés après coup, polices ou images chargées en route)
+  const allerA = (id, doux) => {
+    const cible = document.getElementById(id); if (!cible) return;
+    majMarge();
+    cible.scrollIntoView({ behavior: doux ? 'smooth' : 'auto' });
+    [450, 1100, 2000].forEach((ms) => setTimeout(() => {
+      const ecart = cible.getBoundingClientRect().top - hautEntete() + 1;
+      if (Math.abs(ecart) > 3) window.scrollBy({ top: ecart, behavior: 'auto' });
+    }, ms));
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    const id = a.getAttribute('href').slice(1); if (!document.getElementById(id)) return;
+    e.preventDefault(); if (a.dataset.onglet && id === 'carte') choisir(a.dataset.onglet); history.pushState(null, '', '#' + id); allerA(id, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  });
+  window.addEventListener('load', () => { if (location.hash.length > 1) allerA(decodeURIComponent(location.hash.slice(1)), false); });
+
+  // La carte : onglets
+  const C = window.CARTE;
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const badge = '<span class="ml-2 whitespace-nowrap rounded-full border border-or/60 px-2 py-0.5 align-middle font-sans text-[.6rem] font-bold uppercase tracking-wider text-or">Fait maison</span>';
+  const picto = (lettre, titre) => `<abbr title="${titre}" class="ml-1.5 inline-grid h-5 w-5 place-items-center rounded-full border border-terre/50 align-middle font-sans text-[.58rem] font-bold not-italic text-terre no-underline">${lettre}</abbr>`;
+  const regimes = (p) => (p.vege ? picto('V', 'Végétarien') : '') + (p.sans_gluten ? picto('SG', 'Sans gluten') : '');
+  const plat = (p) => `<li class="group border-b border-sable/50 py-4 transition-colors hover:bg-white/60 sm:px-3">
+    <div class="flex items-baseline gap-3">
+      <h4 class="font-serif text-xl font-semibold leading-tight text-nuit transition-colors group-hover:text-bordeaux sm:text-2xl">${esc(p.nom)}${p.maison ? badge : ''}${regimes(p)}</h4>
+      <span class="mb-1 hidden flex-1 border-b border-dotted border-or/50 sm:block"></span>
+      <span class="ml-auto whitespace-nowrap font-serif text-xl font-semibold text-bordeaux sm:text-2xl">${esc(p.prix)}</span>
+    </div>
+    ${p.note && /Spécialité/.test(p.note) ? `<p class="mt-1 text-xs font-bold uppercase tracking-widest text-terre">${esc(p.note)}</p>` : ''}
+    ${p.desc ? `<p class="mt-1 text-[.95rem] leading-relaxed text-nuit/75">${esc(p.desc)}</p>` : ''}
+    ${p.note && !/Spécialité/.test(p.note) ? `<p class="mt-0.5 text-sm italic text-or">${esc(p.note)}</p>` : ''}
+  </li>`;
+  const section = (s, titre = true) => `<div class="mt-12 first:mt-0">${titre ? `<h3 class="mb-2 text-center text-[.72rem] font-bold uppercase tracking-[.3em] text-or">${esc(s.titre)}</h3>` : ''}<ul>${s.plats.map(plat).join('')}</ul></div>`;
+  const degustation = () => `<p class="mb-6 text-center text-sm uppercase tracking-[.2em] text-nuit/70">Tarifs par personne</p>
+    <div class="grid gap-5 md:grid-cols-3">${C.degustation.menus.map((m) => `<article class="flex flex-col border border-sable/70 bg-white p-6 transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl">
+      <h3 class="text-center font-serif text-2xl font-semibold text-bordeaux">${esc(m.nom)}</h3>
+      <p class="mt-1 text-center text-xs font-bold uppercase tracking-[.25em] text-or">${esc(m.temps)}</p>
+      <p class="mt-2 border-b border-sable/60 pb-4 text-center font-serif text-4xl font-semibold text-nuit">${esc(m.prix)}</p>
+      <ol class="mt-4 space-y-2 text-[.95rem]">${m.plats.map((p, i) => `<li class="flex gap-3"><span class="w-5 shrink-0 text-right font-serif font-semibold text-or">${i + 1}.</span><span>${esc(p)}</span></li>`).join('')}</ol>
+    </article>`).join('')}</div>`;
+  const pages = (liste) => `<div class="grid gap-5 ${liste.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-xl'}">${liste.map(([f, alt]) => `<a href="${f}.jpg" target="_blank" rel="noopener" class="block border border-sable/70 bg-white shadow-sm transition hover:-translate-y-1 hover:border-bordeaux hover:shadow-xl"><img src="${f}.jpg" alt="Carte du NAPO : ${esc(alt)}" class="w-full" width="898" height="${f === 'boissons' ? 1347 : 1122}" loading="lazy"></a>`).join('')}</div>
+    <p class="mt-5 text-center text-sm text-nuit/70">Touchez une page pour l’agrandir. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>`;
+  const rubriques = [
+    { id: 'spuntinu', nom: 'U Spuntinu', rendu: () => `<p class="mb-8 text-center text-sm uppercase tracking-[.2em] text-nuit/70">La carte à partager</p><div>${C.spuntinu.sections.map((s) => section(s)).join('')}</div>` },
+    { id: 'entrees', nom: 'Entrées', rendu: () => section(C.carte.sections[0], false) },
+    { id: 'plats', nom: 'Plats', rendu: () => section(C.carte.sections[1], false) },
+    { id: 'desserts', nom: 'Desserts & fromages', rendu: () => section(C.carte.sections[2], false) },
+    { id: 'degustation', nom: 'Menus dégustation', rendu: degustation },
+    { id: 'vins', nom: 'Vins', large: true, rendu: () => pages([['vins-corses', 'Vins corses : blancs, rosés et rouges, au verre et à la bouteille'], ['vins-blancs', 'Vins blancs'], ['vins-rouges', 'Vins rouges'], ['vins-roses-champagnes', 'Vins rosés, pétillant et champagnes']]) },
+    { id: 'boissons', nom: 'Boissons', large: true, rendu: () => pages([['boissons', 'Boissons chaudes, softs, eaux, bières, apéritifs, cocktails, digestifs et spiritueux']]) },
+  ];
+  const onglets = document.getElementById('onglets');
+  const panneau = document.getElementById('panneau');
+  const choisir = (id, focus) => {
+    const r = rubriques.find((x) => x.id === id) || rubriques[0];
+    onglets.querySelectorAll('button').forEach((b) => {
+      const actif = b.dataset.id === r.id;
+      b.setAttribute('aria-selected', String(actif));
+      b.tabIndex = actif ? 0 : -1;
+      b.className = 'shrink-0 whitespace-nowrap border px-5 py-3 text-[.72rem] font-bold uppercase tracking-[.16em] transition-colors ' + (actif ? 'border-bordeaux bg-bordeaux text-white' : 'border-nuit/20 bg-white text-nuit hover:border-bordeaux hover:text-bordeaux');
+      if (actif && focus) b.focus();
+    });
+    panneau.setAttribute('aria-labelledby', 'onglet-' + r.id);
+    panneau.innerHTML = `<div class="mx-auto ${r.id === 'degustation' || r.large ? '' : 'max-w-3xl'}">${r.rendu()}</div>`;
+  };
+  onglets.innerHTML = rubriques.map((r) => `<button role="tab" id="onglet-${r.id}" data-id="${r.id}" aria-controls="panneau">${esc(r.nom)}</button>`).join('');
+  onglets.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choisir(b.dataset.id); });
+  onglets.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = rubriques.findIndex((r) => r.id === document.activeElement.dataset.id);
+    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + rubriques.length) % rubriques.length;
+    choisir(rubriques[j].id, true);
+  });
+  choisir('spuntinu');
+
+  // Réservation rapide : ouvre la page Zenchef avec la date et le nombre de convives choisis
+  const fResa = document.getElementById('resa');
+  const fDate = document.getElementById('resa-date'), fHeure = document.getElementById('resa-heure'), fPax = document.getElementById('resa-pax'), fInfo = document.getElementById('resa-info');
+  const iso = (d) => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const auj = new Date(); fDate.min = iso(auj);
+  const demain = new Date(auj); if (auj.getHours() >= 21) demain.setDate(demain.getDate() + 1); if (demain.getDay() === 0) demain.setDate(demain.getDate() + 1);
+  fDate.value = iso(demain);
+  const creneaux = (samedi) => { const h = []; if (!samedi) for (let m = 12 * 60; m <= 14 * 60; m += 30) h.push(m); for (let m = 19 * 60; m <= 22 * 60 + 30; m += 30) h.push(m); return h.map((m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')); };
+  const majCreneaux = () => {
+    const jour = new Date(fDate.value + 'T12:00').getDay(); const avant = fHeure.value;
+    const liste = creneaux(jour === 6);
+    fHeure.innerHTML = liste.map((h) => `<option value="${h}">${h.replace(':', ' h ')}</option>`).join('');
+    fHeure.value = liste.includes(avant) ? avant : (liste.includes('20:00') ? '20:00' : liste[0]);
+    const ferme = jour === 0; fResa.querySelector('button').disabled = ferme;
+    fResa.querySelector('button').classList.toggle('opacity-50', ferme);
+    document.getElementById('resa-msg').textContent = ferme ? 'Le NAPO est fermé le dimanche : choisissez un autre jour.' : 'Confirmation immédiate sur notre page de réservation.';
+  };
+  fPax.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1} ${i ? 'personnes' : 'personne'}</option>`).join('');
+  fPax.value = '2';
+  fDate.addEventListener('change', majCreneaux); majCreneaux();
+  fResa.addEventListener('submit', (e) => {
+    e.preventDefault(); if (!fDate.value || new Date(fDate.value + 'T12:00').getDay() === 0) return;
+    const url = new URL('https://bookings.zenchef.com/results');
+    url.search = new URLSearchParams({ rid: '388299', pid: '1001', lang: 'it', day: fDate.value, pax: fPax.value, time: fHeure.value }).toString();
+    window.open(url.toString(), '_blank', 'noopener');
+  });
+
+  // Parallaxe légère
+  const plx = [...document.querySelectorAll('[data-parallaxe]')];
+  if (plx.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let attente = false;
+    const majPlx = () => { attente = false; const h = innerHeight; plx.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > h + 200) return; const v = parseFloat(el.dataset.parallaxe); el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - h / 2) * -v).toFixed(1)}px, 0)` + (el.closest('#haut') ? ' scale(1.08)' : ''); }); };
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(majPlx); } }, { passive: true });
+    majPlx();
+  }
+
+  // Apparition douce au défilement
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.apparait').forEach((el) => io.observe(el));
+  document.getElementById('annee').textContent = new Date().getFullYear();
+})();
+</script>
+<script src="liens.js"></script>
+</body>
+</html>
+

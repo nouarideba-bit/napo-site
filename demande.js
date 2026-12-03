@@ -7,7 +7,7 @@
   D.etapes.forEach((e) => { if (e.type === 'nombre') etat[e.id] = e.defaut; if (e.type === 'multi') etat[e.id] = []; if (e.type === 'salles') etat[e.id] = []; });
   let i = 0;
   const aujourdhui = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  const dateLisible = (d) => new Date(d + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const dateLisible = (d) => new Date(d + 'T12:00').toLocaleDateString(window.NAPO_LOCALE || 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const champ = 'w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-lg text-white placeholder-white/35 transition-colors focus:border-sable focus:outline-none focus:ring-0';
   const carte = (actif) => 'choix group flex min-h-[4.5rem] w-full items-center gap-4 border px-5 py-4 text-left transition duration-200 hover:-translate-y-0.5 ' + (actif ? 'border-sable bg-sable/15 text-white shadow-[0_0_0_1px_#cab990]' : 'border-white/15 bg-white/[.03] text-white/85 hover:border-sable/70');
@@ -89,7 +89,7 @@
     if (!D.conditions || !etat.date) return D.conditions ? '72 h avant la date convenue' : '';
     const h = parseInt(etat.moment, 10), d = new Date(`${etat.date}T${String(isNaN(h) ? 14 : h).padStart(2, '0')}:00`);
     d.setHours(d.getHours() - D.conditions.annulationHeures);
-    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + d.getHours() + ' h';
+    return d.toLocaleDateString(window.NAPO_LOCALE || 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + d.getHours() + ' h';
   };
   // Addition partagée : la part de chacun, et le message à envoyer au groupe
   const part = () => { estimation(); const n = personnes(); return n ? Math.ceil((dernierTotal / n) * 100) / 100 : 0; };

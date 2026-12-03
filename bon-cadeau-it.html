@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalare un buono | NAPO</title>
+<meta name="description" content="Regalate una serata al NAPO, ristorante corso a Parigi 17: buono regalo per una sessione Amuzetoi (karaoke, blind test, quiz) o una cena corsa, valido 3 mesi.">
+<link rel="canonical" href="https://lenapo.fr/bon-cadeau-it.html">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="NAPO | Ristorante corso a Parigi 17">
+<meta property="og:description" content="La Corsica mette radici a Parigi. Cucina corsa contemporanea a due passi da Les Ternes.">
+<meta property="og:image" content="https://lenapo.fr/hero.webp">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bordeaux: '#650305', terre: '#a83c2d', nuit: '#17203a', creme: '#f3eee5', ivoire: '#fffaf0', or: '#a27a39', sable: '#cab990', encre: '#171714' },
+  fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['Manrope', 'system-ui', 'sans-serif'] },
+} } };
+</script>
+<style>
+  .lien { position: relative; }
+  .lien::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px; background: currentColor; transition: right .25s ease; }
+  .lien:hover::after, .lien:focus-visible::after { right: 0; }
+  .btn { gap: .5rem; padding: .85rem 1.6rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(23,32,58,.55); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #a27a39; outline-offset: 3px; }
+  .apparait { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .apparait.vu { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+
+  /* Le mot-logo AMUZETOI */
+  .amuz { align-items: center; gap: .03em; font-family: "Bowlby One", "Arial Black", sans-serif; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+  .amuz-l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); text-shadow: .045em .055em 0 rgba(0,0,0,.35); animation: amuz-saut 2.8s ease-in-out infinite; }
+  .amuz-o { width: .86em; height: .86em; margin: 0 .03em; } .amuz-o svg { width: 100%; height: 100%; animation: amuz-tourne 3.2s linear infinite; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
+  .amuz-i { width: .34em; height: .86em; margin: 0 .05em; } .amuz-i svg { width: 100%; height: 100%; filter: drop-shadow(.04em .05em 0 rgba(0,0,0,.35)); }
+  @keyframes amuz-saut { 0%, 62%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 72% { transform: translateY(calc(var(--y) - 22%)) rotate(calc(var(--r) * -1)); } 84% { transform: translateY(calc(var(--y) + 5%)) rotate(var(--r)); } }
+  @keyframes amuz-tourne { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .amuz-l, .amuz-o svg { animation: none; } }
+</style>
+<link rel="alternate" hreflang="fr" href="https://lenapo.fr/bon-cadeau.html"><link rel="alternate" hreflang="en" href="https://lenapo.fr/bon-cadeau-en.html"><link rel="alternate" hreflang="it" href="https://lenapo.fr/bon-cadeau-it.html"><link rel="alternate" hreflang="es" href="https://lenapo.fr/bon-cadeau-es.html"><link rel="alternate" hreflang="co" href="https://lenapo.fr/bon-cadeau-co.html"><link rel="alternate" hreflang="x-default" href="https://lenapo.fr/bon-cadeau.html"><style>.napo-langues{display:flex;align-items:center;gap:.45rem}.napo-langues a{display:block;line-height:0;opacity:.55;transition:opacity .2s,transform .2s;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.napo-langues a:hover{opacity:1;transform:translateY(-1px)}.napo-langues a[aria-current]{opacity:1;box-shadow:0 0 0 2px #cab990}.napo-langues svg,.napo-langues img{display:block}@media (max-width:420px){.napo-langues{gap:.3rem}.napo-langues svg,.napo-langues img{width:18px;height:12px}}</style><script>window.NAPO_LOCALE = "it-IT";</script><script src="i18n-it.js"></script><script src="i18n.js"></script>
+</head>
+<body class="min-h-screen bg-encre font-sans text-white antialiased lining-nums">
+<div class="pointer-events-none fixed inset-0" aria-hidden="true">
+  <canvas data-anim="bougies" class="h-full w-full"></canvas>
+  <div class="absolute inset-0 bg-encre/45"></div>
+</div>
+<div class="relative">
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-8">
+    <a href="index-it.html" class="block"><img src="logo-napo.png" alt="NAPO" width="1607" height="365" class="h-7 w-auto sm:h-8"></a><nav class="napo-langues" aria-label="Langue / Language"><a href="bon-cadeau.html" hreflang="fr" lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></a><a href="bon-cadeau-en.html" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" width="21" height="14" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#C8102E" stroke-width="7"/></g></svg></a><a href="bon-cadeau-it.html" hreflang="it" lang="it" title="Italiano" aria-current="true" aria-label="Italiano"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></a><a href="bon-cadeau-es.html" hreflang="es" lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></a><a href="bon-cadeau-co.html" hreflang="co" lang="co" title="Corsu" aria-label="Corsu"><img src="data:image/png;base64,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" width="21" height="14" alt="" style="display:block"></a></nav>
+    <a href="index-it.html#offres" class="lien text-[.72rem] font-semibold uppercase tracking-[.16em] text-white/80">← Torna al sito</a>
+  </header>
+  <div class="mx-auto h-px max-w-7xl bg-white/10"><div id="barre" class="h-px bg-sable transition-all duration-500" style="width:0"></div></div>
+
+  <main class="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_22rem] lg:gap-16 lg:pt-14">
+    <section aria-live="polite">
+      <p class="text-[.72rem] font-bold uppercase tracking-[.3em] text-sable">Buono regalo · <span id="compteur"></span></p>
+      <h1 class="sr-only">Regalare un buono del NAPO</h1>
+      <div id="etape" class="mt-6 min-h-[26rem]"></div>
+      <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-6">
+        <button type="button" id="retour" class="lien text-sm font-semibold uppercase tracking-[.16em] text-white/70">← Indietro</button>
+        <button type="button" id="suite" class="btn inline-flex items-center justify-center bg-bordeaux text-white hover:bg-terre">Continua →</button>
+      </div>
+    </section>
+
+    <aside class="lg:sticky lg:top-8 lg:self-start" aria-label="Riepilogo della richiesta">
+      <div class="border border-or bg-ivoire p-1 text-nuit shadow-2xl"><div class="border border-or/50 px-6 py-7">
+        <p class="text-center font-serif text-3xl font-semibold tracking-[.18em]">NAPO</p>
+        <p class="mt-1 text-center font-serif text-lg italic text-or">Buono regalo</p>
+        <dl id="billet" class="mt-5"></dl>
+        <p class="mt-5 text-center text-[.6rem] font-bold uppercase tracking-[.3em] text-nuit/60">Per l’onore è per a Corsica</p>
+      </div></div>
+    </aside>
+  </main>
+  <p class="px-4 pb-8 text-center text-xs text-white/50"><a class="lien" href="cgv.html">Condizioni generali di vendita (in francese)</a> · <a class="lien" href="mentions-legales.html">Note legali</a> · Mediatore: ANM Conso</p>
+</div>
+<script src="paiement.js"></script>
+<script>window.DEMANDE = {
+  email: 'event@lenapo.fr', sujet: 'Bon cadeau NAPO', intro: 'Bonjour, je souhaite offrir un bon cadeau du NAPO.',
+  motExemple: 'Une date limite, une question…', boutonEnvoi: 'Commander le bon',
+  finTitre: 'Un cadeau qui se savoure.', finTexte: 'Envoyez-nous votre commande : nous vous renvoyons le lien de paiement, puis le bon dès le règlement.',
+  validite: '3 mois', paiementBon: (window.NAPO_PAIEMENT || {}).bonCadeau || '',
+  apres: [['Sous 24 h', 'Le NAPO confirme votre commande et vous envoie le lien de paiement.'], ['Dès le règlement', 'Le bon est envoyé par e-mail, ou prêt à retirer au restaurant.'], ['Pendant 3 mois', 'La personne gâtée réserve quand elle veut, au 01 80 87 13 15 ou sur le site.']],
+  etapes: [
+    { id: 'quoi', type: 'cartes', resume: 'Cadeau', surtitre: 'Faites plaisir', question: 'Que voulez-vous offrir ?', choix: [
+      { nom: 'Une session Amuzetoi', signe: '♪', detail: 'Karaoké, blind-test et quiz en salle privative' },
+      { nom: 'Un dîner corse', signe: '❦', detail: 'À la carte ou en menu dégustation' },
+      { nom: 'Une soirée complète', signe: '♛', detail: 'Le dîner, puis le micro' },
+      { nom: 'Un montant à dépenser', signe: '✦', detail: 'Au restaurant comme dans les salles' } ] },
+    { id: 'montant', type: 'cartes', resume: 'Montant', surtitre: 'Exemples aux prix de la carte', question: 'Quel montant ?', choix: [
+      { nom: '30 €', signe: 'I', montant: 30, detail: '1 h d’Amuzetoi à deux en semaine et un verre de vin corse chacun' },
+      { nom: '50 €', signe: 'II', montant: 50, detail: '2 h d’Amuzetoi à deux en semaine' },
+      { nom: '80 €', signe: 'III', montant: 80, detail: 'Le menu Campagne d’Italie et 1 h d’Amuzetoi' },
+      { nom: '100 €', signe: 'IV', montant: 100, detail: '1 h d’Amuzetoi pour 8 personnes en semaine' },
+      { nom: '150 €', signe: 'V', montant: 150, detail: 'Deux menus Campagne d’Italie et deux verres de vin corse' },
+      { nom: 'Autre montant', signe: '✧', detail: 'Précisez-le à la dernière étape' } ] },
+    { id: 'pour', type: 'cadeau', resume: 'Pour', surtitre: 'Le bon sera à son nom', question: 'À qui l’offrez-vous ?' },
+    { id: 'envoi', type: 'cartes', resume: 'Remise', surtitre: 'Au choix', question: 'Comment le recevoir ?', choix: [
+      { nom: 'Par e-mail', signe: '✉', detail: 'Un bon PDF, à imprimer ou à transférer' },
+      { nom: 'Imprimé, au restaurant', signe: '✦', detail: 'Un bon élégant, à retirer au 4-6 rue Pierre Demours' } ] },
+    { id: 'contact', type: 'contact', resume: 'De la part de', surtitre: 'Dernière étape', question: 'Et vous, comment vous joindre ?' } ] };</script>
+<script src="demande.js"></script>
+<script src="animations.js"></script>
+<script src="liens.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # NAPO – site et cartes
 
+> **Version en ligne (3 déc. 2026)** : ce dépôt reprend à l'identique les fichiers publiés sur lenapo.fr chez IONOS (tous à la racine, 5 langues : fr, en, it, es, co via `i18n-*.js` et les pages `*-en/-it/-es/-co.html`). Le dossier `menus/` garde les sources des cartes PDF ; son script `build.js` écrit encore dans l'ancien dossier `assets/`, à adapter avant usage.
+
 Site du restaurant corse NAPO (4-6 rue Pierre Demours, 75017 Paris) et ses cartes en PDF.
 
 - `index.html` : le site (Tailwind via CDN, JavaScript sans dépendance).

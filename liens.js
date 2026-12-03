@@ -45,7 +45,7 @@
     if (!pages) return false;
     const titre = a.textContent.replace(/\(PDF\)/i, '').trim();
     fenetre(`<p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:600;color:#650305;text-align:center;margin:0 0 16px">${esc(titre)}</p>
-      ${pages.map((p, k) => `<img src="assets/img/cartes/${p}.jpg" alt="${esc(titre)}, page ${k + 1}" style="display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #cab990">`).join('')}
+      ${pages.map((p, k) => `<img src="${p}.jpg" alt="${esc(titre)}, page ${k + 1}" style="display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #cab990">`).join('')}
       <div style="display:flex;justify-content:center;margin-top:8px"><a href="${esc(a.getAttribute('href'))}" download ${bouton('', true)}>Télécharger le PDF</a></div>`, true);
     return true;
   };
